@@ -1,12 +1,15 @@
 This wiki will serve as a basic overview and guide for using Aegis. It will extend the README file found in the repo and talk about some of the strategies and reasons for the tool.
 
 In order to use Aegis, it's assumed that the user has an AWS account and Go installed on their machine (and is familiar with coding Go of course). To get started simply `go get` and `go install` this project:
+
 `go get -u github.com/tmaiaroto/aegis` 
+
 `go install github.com/tmaiaroto/aegis`
 
 Now you should have access to the `aegis` command from your CLI.
 
 When you go to a new (empty) project directory in your GOPATH, you can run the command:
+
 `aegis init`
 
 This will place some example code to get you started. It will place an `aegis.yaml` config file and a `main.go` application source code. Edit these in your favorite editor to your liking.
