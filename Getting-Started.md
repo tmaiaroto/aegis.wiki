@@ -15,6 +15,7 @@ When you go to a new (empty) project directory in your GOPATH, you can run the c
 This will place some example code to get you started. It will place an `aegis.yaml` config file and a `main.go` application source code. Edit these in your favorite editor to your liking.
 
 When you're ready to deploy your serverless API run the following command:
+
 `aegis up`
 
 If you don't have your AWS credentials configured from AWS CLI tool (typically found in something like `~/.aws/credentials`), you can pass the credentials as flags with the command. See `aegis help` for more info and options.
