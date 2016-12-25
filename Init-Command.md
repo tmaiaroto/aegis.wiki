@@ -1,0 +1,5 @@
+The `init` command is a very simply command designed to help get a new project started. You could simply copy an existing project if you find that easier too of course.
+
+What it will do is copy [this config file](https://github.com/tmaiaroto/aegis/blob/master/lambda/function/example_aegis) and [this main.go file](https://github.com/tmaiaroto/aegis/blob/master/lambda/function/example_main) into the current working directory. So make sure you're doing this somewhere in your GOPATH because you'll need to run `go build` and `go run` here. The `aegis up` command will call `go build` itself.
+
+What if you called `aegis init` in an existing project directory? Not to worry, it will **not** overwrite any existing files. You will see warning messages when running the command about the files already existing. The init command is non-destructive.
