@@ -55,6 +55,8 @@ The `ProxyResponse` struct marshals this JSON message and the helper functions h
 
 Note that the `isBase64Encoded` field is usually set to false, but can be set true if the `body` field contains base64 encoded binary data. Be sure to set the `Content-Type` header appropriately.
 
+You don't always have to return JSON from the route handlers of course. You could return HTML, XML, binary data, etc. However you must always use a string with the `body` field.
+
 ## Middleware
 
 The Router also supports middleware that works pretty much like any other middleware you're used to.
