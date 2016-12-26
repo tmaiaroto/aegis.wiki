@@ -13,6 +13,8 @@ In fact, this decision may help solve a few problems people have with microservi
 So how does the router work? Simple. The event passed to AWS Lambda is sent to your Go app via stdio and by using Aegis `lambda` package you can handle the event. When using its router, the event can be handled by registering handlers based on the HTTP method and path used with API Gateway and then proxied over in the event. This is why the router isn't really a normal HTTP router, but it still looks like one. For example:
 
 ```
+import "github.com/tmaiaroto/aegis/lambda"
+
 // Set up a new Router and give it a "fall through" handler that serves as a catch all
 router := lambda.NewRouter(fallThrough)
 
