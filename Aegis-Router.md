@@ -16,19 +16,17 @@ So how does the router work? Simple. The event passed to AWS Lambda is sent to y
 import "github.com/tmaiaroto/aegis/lambda"
 
 func() main {
+    // Set up a new Router and give it a "fall through" handler that serves as a catch all
+    router := lambda.NewRouter(fallThrough)
 
-  // Set up a new Router and give it a "fall through" handler that serves as a catch all
-  router := lambda.NewRouter(fallThrough)
+    // Add as many handlers as needed
+    router.Handle("GET", "/", root)
 
-  // Add as many handlers as needed
-  router.Handle("GET", "/", root)
+    // Named path parameters work with this router just like you'd see in any HTTP router
+    router.Handle("GET", "/:path/:params", root)
 
-  // Named path parameters work with this router just like you'd see in any HTTP router
-  router.Handle("GET", "/:path/:params", root)
-
-  // Listen for events, much like you'd start an HTTP server in an app
-  router.Listen()
-
+    // Listen for events, much like you'd start an HTTP server in an app
+    router.Listen()
 }
 
 // Handles everything not defined and serves up a 404 response
