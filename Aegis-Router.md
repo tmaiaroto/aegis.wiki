@@ -4,7 +4,7 @@ When building your Lambda function, you can choose to handle it's events with Ae
 
 Many cloud functions and microservices aim to be tiny. So a "cloud function" is more or less one function. However, in a typical CRUD (create, read, update, delete) scenario, it may make more sense or be more convenient to combine a few actions into one cloud function or AWS Lambda. For example a "blog service" may be responsible for managing blog posts CRUD. Perhaps not the user authentication or blog commenting, but it's quite reasonable to have one cloud function/microservice and even API to handle everything for blog posts. Of course, others may disagree here, but if this architecture decision makes sense for you and your application then you may enjoy Aegis' router.
 
-Of course there's nothing preventing you from adding even more functionality to your Lambda. Keep in mind that ach invocation isn't necessarily sharing anything. So you are still working in a distributed and scalable environment, even if your code doesn't seem to reflect that.
+Of course there's nothing preventing you from adding even more functionality to your Lambda. Keep in mind that each invocation isn't necessarily sharing anything. You are still working in a distributed and scalable environment, even if your code doesn't seem to reflect that.
 
 In fact, this decision may help solve a few problems people have with microservices and cross cutting concerns. The choice is yours.
 
