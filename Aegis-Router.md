@@ -6,7 +6,7 @@ Many cloud functions and microservices aim to be tiny. So a "cloud function" is 
 
 Of course there's nothing preventing you from adding even more functionality to your Lambda. Keep in mind that each invocation isn't necessarily sharing anything. You are still working in a distributed and scalable environment, even if your code doesn't seem to reflect that or has functionality grouped together.
 
-In fact, this decision may help solve a few problems people have with microservices and cross cutting concerns. The choice is yours.
+In fact, this decision may help solve a few problems people have with microservice cross cutting concerns, debugging, and testing. The choice is yours.
 
 # Using the Router
 
