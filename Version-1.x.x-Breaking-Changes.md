@@ -2,7 +2,9 @@ Official support for Go in AWS Lambda was announced at AWS Re:Invent 2017 (I was
 
 Along with many changes, the command has changed from `up` to `deploy` because it simply makes better sense. Also, the Node.js shim is obviously no longer needed. This makes for a much better experience.
 
-Aside from the deploy tool there is also a "framework" (been avoiding that label for a long time). This is completely optional to use. You can deploy Go Lambdas with any code you like, but one of the goals of Aegis is convenience. So it includes the same router that it did in earlier versions. There will be much more added.
+Aside from the deploy tool there is also a "framework" package (been avoiding that label for a long time). This is completely optional to use. You can deploy Go Lambdas with any code you like, but one of the goals of Aegis is convenience. So it includes the same router that it did in earlier versions. There will be much more added.
+
+The original goal here was a set of helpers (mainly the router) to help you write Lambdas faster and more conveniently. It started off as just a simple router for an API Gateway {proxy+} resource, but it's growing into much more. So it also made sense to use the f word. Though it will remain a lightweight, conventional, and optional framework. I'm not a believer in bloated frameworks.
 
 Funny enough, AWS' Lambda Go package has structs that were very similar to Aegis' with regard to API Gateway Proxy Request and Response. So it should be a pretty easy upgrade for your existing functions. There are some struct name changes and other argument changes basically (context).
 
