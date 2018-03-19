@@ -23,4 +23,4 @@ handlers := aegis.Handlers{
 handlers.Listen()
 ```
 
-If your function only works with API Gateway, then there's no reason to use this new listener of course. How you design your Lambdas is entirely up to you.
+If your function only works with API Gateway, then there's not much reason to use this new listener of course. How you design your Lambdas is entirely up to you.
