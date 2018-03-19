@@ -18,7 +18,7 @@ This will place some example code to get you started. It will place an `aegis.ya
 
 When you're ready to deploy your serverless API run the following command:
 
-`aegis up`
+`aegis deploy`
 
 If you don't have your AWS credentials configured from AWS CLI tool (typically found in something like `~/.aws/credentials`), you can pass the credentials as flags with the command. See `aegis help` for more info and options.
 
