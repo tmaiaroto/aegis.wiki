@@ -13,11 +13,11 @@ In fact, this decision may help solve a few problems people have with microservi
 So how does the router work? Simple. The event passed to AWS Lambda is sent to your Go app via stdio and by using Aegis `lambda` package you can handle the event. When using its router, the event can be handled by registering handlers based on the HTTP method and path used with API Gateway and then proxied over in the event. This is why the router isn't really a normal HTTP router, but it still looks like one. For example:
 
 ```
-import "github.com/tmaiaroto/aegis/lambda"
+import aegis "github.com/tmaiaroto/aegis/framework"
 
 func() main {
     // Set up a new Router and give it a "fall through" handler that serves as a catch all
-    router := lambda.NewRouter(fallThrough)
+    router := aegis.NewRouter(fallThrough)
 
     // Add as many handlers as needed
     router.Handle("GET", "/", root)
@@ -30,17 +30,20 @@ func() main {
 }
 
 // Handles everything not defined and serves up a 404 response
-func fallThrough(ctx *lambda.Context, evt *lambda.Event, res *lambda.ProxyResponse, params url.Values) {
-	res.SetStatus(404)
+func fallThrough(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) {
+	res.StatusCode = 404
 }
 
 // The main handler in this case, which returns some JSON
-func root(ctx *lambda.Context, evt *lambda.Event, res *lambda.ProxyResponse, params url.Values) {
-	res.JSON(200, evt)
+func root(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) {
+	aegis.Log.Info("logging to CloudWatch")
+	log.Println("normal go logging (also goes to cloudwatch)")
+
+	res.JSON(200, map[string]interface{}{"event": req})
 }
 ```
 
-In the example above you'll notice some `ProxyResponse` struct. This has some helpful functions on it like `JSON()` for example. Ultimately the `ProxyResponse` passes JSON back to AWS Lambda and through API Gateway. When using API Gateway with Lambda as a Lambda Proxy, the response format is as follows:
+In the example above you'll notice some `APIGatewayProxyResponse` struct. This has some helpful functions on it like `JSON()` for example. Ultimately the `ProxyResponse` passes JSON back to AWS Lambda and through API Gateway. When using API Gateway with Lambda as a Lambda Proxy, the response format is as follows:
 
 ```
 {
@@ -51,7 +54,7 @@ In the example above you'll notice some `ProxyResponse` struct. This has some he
 }
 ```
 
-The `ProxyResponse` struct marshals this JSON message and the helper functions hide a lot of it for you (not that there's much to it). There's a bit of convention over configuration here. Some things are assumed, but you are of course free to set the fields on the struct as you see fit.
+The `APIGatewayProxyResponse` struct marshals this JSON message and the helper functions hide a lot of it for you (not that there's much to it). There's a bit of convention over configuration here. Some things are assumed, but you are of course free to set the fields on the struct as you see fit.
 
 Note that the `isBase64Encoded` field is usually set to false, but can be set true if the `body` field contains base64 encoded binary data. Be sure to set the `Content-Type` header appropriately.
 
