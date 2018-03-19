@@ -26,3 +26,12 @@ handlers.Listen()
 ```
 
 If your function only works with API Gateway, then there's not much reason to use this new listener of course. How you design your Lambdas is entirely up to you.
+
+## Small note about context
+Previously, the Lambda context object (from Node.js) was piped to the Go application you built and received by handlers. This has changed. The way AWS Go Lambda package handles this is through Go's `context.Context`. In order to get the Lambda context, you need to use Amazon's `lambdacontext` package. See here: https://docs.aws.amazon.com/lambda/latest/dg/go-programming-model-context.html
+
+```
+import "github.com/aws/aws-lambda-go/lambdacontext"
+
+lc, _ := lambdacontext.FromContext(ctx)
+```
