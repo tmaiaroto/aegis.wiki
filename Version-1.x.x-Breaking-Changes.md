@@ -1,4 +1,4 @@
-Official support for Go in AWS Lambda was announced at AWS Re:Invent 2017 (I was cheering along in the audience) and made its way to GA in early 2018. This radically changed how Aegis worked in terms of the deploy tool and as a code helper.
+Official support for Go in AWS Lambda was announced at AWS Re:Invent 2017 (I was cheering along in the audience) and made its way to GA in early 2018. This radically changed how Aegis worked in terms of the deploy tool and as a function helper.
 
 Along with many changes, the command has changed from `up` to `deploy` because it simply makes better sense. Also, the Node.js shim is obviously no longer needed. This makes for a much better experience.
 
