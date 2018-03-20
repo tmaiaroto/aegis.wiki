@@ -30,16 +30,18 @@ func() main {
 }
 
 // Handles everything not defined and serves up a 404 response
-func fallThrough(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) {
-	res.StatusCode = 404
+func fallThrough(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) error {
+    res.StatusCode = 404
+    return nil
 }
 
 // The main handler in this case, which returns some JSON
-func root(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) {
-	aegis.Log.Info("logging to CloudWatch")
-	log.Println("normal go logging (also goes to cloudwatch)")
+func root(ctx context.Context, req *aegis.APIGatewayProxyRequest, res *aegis.APIGatewayProxyResponse, params url.Values) error {
+    aegis.Log.Info("logging to CloudWatch")
+    log.Println("normal go logging (also goes to cloudwatch)")
 
-	res.JSON(200, map[string]interface{}{"event": req})
+    res.JSON(200, map[string]interface{}{"event": req})
+    return nil
 }
 ```
 
@@ -59,6 +61,14 @@ The `APIGatewayProxyResponse` struct marshals this JSON message and the helper f
 Note that the `isBase64Encoded` field is usually set to false, but can be set true if the `body` field contains base64 encoded binary data. Be sure to set the `Content-Type` header appropriately.
 
 You don't always have to return JSON from the route handlers of course. You could return HTML, XML, binary data, etc. However you must always use a string with the `body` field (and this is part of why there are many helper functions - so you don't always have to convert things to strings yourself).
+
+Keep in mind that your handlers must return nil or error. This is in part for AWS XRay traces.
+
+## Error Responses
+
+If you do return an error from your handler, Aegis will automatically set the body to the error string. If you set headers for a JSON response then it will return `{"error": "the error string"}`. If it's XML, it will return an XML structure. If it's HTML or plain text, it will return appropriate responses as well.
+
+If you wish to return your own errors, you will need to set all of the response properties and return nil from your handler instead of an error. Just note that XRay may not show the errors in this case. You can use XRay yourself to log annotations, metadata, etc.
 
 ## Middleware
 
