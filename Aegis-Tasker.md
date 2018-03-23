@@ -2,7 +2,7 @@ The `Tasker` is a scheduled task handler. It works in a similar fashion as the `
 
 Scheduled tasks are created by convention. Each CloudWatch event is created with a static JSON payload and runs on a defined schedule. To create the events upon `aegis deploy`, simply create a `tasks` directory within your Aegis project (alongside your source code, alongside where you call `aegis deploy`). It will read all JSON files in that directory to create the CloudWatch events.
 
-CloudWatch event rule names will be named with the following convention: `<function name>_<file name>` (without extension). So for example: `aegis_app_somefile`, where `somefile` was an actual file `tasks/somefile.json` (a `.` is an invalid character for CloudWatch rule name).
+CloudWatch event rule names will be named with the following convention: `<function name>_<file name>` (without extension). So for example: `aegis_app_somefile`, where `aegis_app` was the name of the Lambda function (set in `aegis.yml` config) and `somefile` was an actual file `tasks/somefile.json` (a `.` is an invalid character for CloudWatch rule name).
 
 ### Handling Tasks
 
