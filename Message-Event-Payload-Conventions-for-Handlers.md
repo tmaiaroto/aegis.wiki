@@ -28,11 +28,9 @@ So one type of handler that doesn't follow this convention is the router that ha
 So instead of some sort of _pathName key, we have the request path. Though, yet again, even the router has a fall through you could use as well.
 
 ### Fall Through Handlers
-"Fall through", "root", "catch all", whatever you want to call them, these handlers are there to help handle the unknown as best as possible. The router call it a "root" handler. Tasker and RPCHandler have them registered as `*` so they don't conflict with any other named handler. The Handlers struct (that allows multiple types of handlers to work at the same time in any given Lambda) calls it a DefaultHandler. The only one that's different is this DefaultHandler, which is only used if you're using `handlers.Listen()`. This one is the last ditch effort to handle the event really. Even defining it is optional. It will, by default, not do anything but return an error about the event being unhandled. At that point, it is an unhandled invocation.
+"Fall through", "root", "catch all", whatever you want to call them, these handlers are there to help handle the unknown as best as possible. The router call it a "root" handler. Tasker and RPCHandler have them registered as `*` so they don't conflict with any other named handler. The Handlers struct (that allows multiple types of handlers to work at the same time in any given Lambda) calls it a DefaultHandler. This one is used if you aren't following the convention with `_taskName`. If the event can't be determined, it will use this handler if you defined it. Otherwise it will use a default function that does nothing except return an error about the event being unhandled. API Gateway requests will never reach this handler though.
 
 So if you haven't guessed it by now, you can say hogwash to all this nonsense and use the fall through handlers to handle everything.
-
-You could use the router for API Gateway requests and then the `handlers.DefaultHander` for everything else. You could completely skip the use of tasks, RPCs, etc.
 
 Just note that the specific handlers from Tasker, RPCRouter, and so on, will not be called unless these keys exist in the event message. Not even the fall through handlers. It doesn't matter what their value is if you use the fall through handlers alone...But they must be present in the message for the handlers to even be used. That is what makes the invocation a "task" or "RPC" or whatever else. That's the convention and that's how they are identified.
 
