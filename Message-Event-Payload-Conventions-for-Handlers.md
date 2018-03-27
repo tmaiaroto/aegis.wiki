@@ -28,4 +28,8 @@ So one type of handler that doesn't follow this convention is the router that ha
 So instead of some sort of _pathName key, we have the request path. Though, yet again, even the router has a fall through you could use as well.
 
 ### Fall Through Handlers
-So if you haven't guessed it by now, you can say hogwash to all this nonsense and use the fall through handlers to handle everything. You can then do whatever you like with the messages. You could even come up with your own conventions on message formatting.
+So if you haven't guessed it by now, you can say hogwash to all this nonsense and use the fall through handlers to handle everything.
+
+Just note that the specific handlers from Tasker, RPCRouter, and so on, will not be called unless these keys exist in the event message. Not even the fall through handlers. It doesn't matter what their value is if you use the fall through handlers alone...But they must be present in the message for the handlers to even be used. That is what makes the invocation a "task" or "RPC" or whatever else. That's the convention.
+
+Of course you can still handle event messages on your own without the use of these interfaces. Aegis is both a deploy tool and a framework/helper.
