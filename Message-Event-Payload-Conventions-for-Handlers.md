@@ -25,7 +25,7 @@ In this case, `_rpcName` is the key used to determine which handler gets used. N
 ### API Gateway
 So one type of handler that doesn't follow this convention is the router that handles requests from API Gateway. The reason here is that not all requests need a payload and the incoming event is typed. We know that it's coming from API Gateway. We also get a request struct that looks strikingly familiar.
 
-So instead of some sort of _pathName key, we have the request path. Though yet again even the router has a fall through you could use as well.
+So instead of some sort of _pathName key, we have the request path. Though, yet again, even the router has a fall through you could use as well.
 
 ### Fall Through Handlers
 So if you haven't guessed it by now, you can say hogwash to all this nonsense and use the fall through handlers to handle everything. You can then do whatever you like with the messages. You could even come up with your own conventions on message formatting.
