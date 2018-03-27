@@ -20,7 +20,7 @@ So task handlers look for `_taskName` key in the JSON message. Interestingly eno
 ### RPCs
 "RPCs" or remote procedure calls, is really just to say the Lambda invoking another Lambda. LRPC? Inter-Lambda? Nah, RPC. So here too we can handle multiple calls in the same Lambda.
 
-In this case, `_rpcName` is the key used to determine which handler gets used. Again, a fall through handler can be used so this key isn't even required at all.
+In this case, `_rpcName` is the key used to determine which handler gets used. Not the Lambda function name (that's a separate argument in the call), but the actual RPCHandler being used once the Lambda gets the JSON message. Again, a fall through handler can be used so this key isn't even required at all.
 
 ### Fall Through Handlers
 So if you haven't guessed it by now, you can say hogwash to all this nonsense and use the fall through handlers to handle everything. You can then do whatever you like with the messages. You could even come up with your own conventions on message formatting.
